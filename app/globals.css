@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Design system tokens */
+    --color-primary: oklch(0.38 0.11 252);
+    --color-primary-light: oklch(0.92 0.04 252);
+    --color-accent: oklch(0.60 0.13 68);
+    --color-accent-light: oklch(0.93 0.05 68);
+    --color-growth: oklch(0.52 0.12 148);
+    --color-growth-light: oklch(0.93 0.05 148);
+    --color-ink: oklch(0.17 0.016 252);
+    --color-muted: oklch(0.48 0.010 252);
+    --color-surface: oklch(0.975 0.005 252);
+    --color-surface-raised: oklch(0.960 0.007 252);
+    --color-border: oklch(0.88 0.005 252);
+
+    /* Legacy mappings (kept for shadcn/ui components) */
+    --background: oklch(1.000 0.000 0);
+    --foreground: oklch(0.17 0.016 252);
+  }
+
+  body {
+    color: var(--foreground);
+    background: var(--background);
+  }
+
+  .font-lora {
+    font-family: var(--font-lora), Georgia, serif;
+  }
+}

@@ -1,0 +1,123 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model GardenProfile {
+  id              Int      @id @default(autoincrement())
+  address         String
+  lat             Float?
+  lng             Float?
+  climateZone     String?
+  orientation     String   @default("mixed")
+  gardenSize      String   @default("medium")
+  soilType        String   @default("loamy")
+  experienceLevel String   @default("beginner")
+  weeklyHours     Int      @default(4)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model Seed {
+  id            Int           @id @default(autoincrement())
+  plantName     String
+  variety       String?
+  yearPurchased Int?
+  quantity      Int           @default(1)
+  notes         String?
+  status        String        @default("have_seeds")
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  plantingLogs  PlantingLog[]
+}
+
+model PlantingLog {
+  id          Int          @id @default(autoincrement())
+  seedId      Int
+  seed        Seed         @relation(fields: [seedId], references: [id], onDelete: Cascade)
+  plantedDate DateTime
+  area        String?
+  notes       String?
+  createdAt   DateTime     @default(now())
+  harvestLogs HarvestLog[]
+}
+
+model HarvestLog {
+  id            Int         @id @default(autoincrement())
+  plantingLogId Int
+  plantingLog   PlantingLog @relation(fields: [plantingLogId], references: [id], onDelete: Cascade)
+  harvestedDate DateTime
+  quantity      String?
+  notes         String?
+  createdAt     DateTime    @default(now())
+}
+
+model TaskLog {
+  id           Int       @id @default(autoincrement())
+  weekendDate  DateTime
+  taskName     String
+  area         String?
+  category     String
+  priority     String
+  durationMins Int?
+  instructions String?
+  completed    Boolean   @default(false)
+  completedAt  DateTime?
+  createdAt    DateTime  @default(now())
+}
+
+model WinterChecklist {
+  id          Int       @id @default(autoincrement())
+  taskName    String
+  description String?
+  timing      String?
+  category    String    @default("other")
+  completed   Boolean   @default(false)
+  completedAt DateTime?
+  isCustom    Boolean   @default(false)
+  sortOrder   Int       @default(0)
+  createdAt   DateTime  @default(now())
+}
+
+model GardenBed {
+  id          Int      @id @default(autoincrement())
+  name        String
+  widthFt     Float
+  lengthFt    Float
+  orientation String   @default("mixed")   // N/S/E/W/mixed
+  sunlight    String   @default("full_sun") // full_sun/partial_shade/full_shade
+  soilType    String   @default("loamy")
+  raised      Boolean  @default(false)
+  notes       String?
+  colorHex    String   @default("#4a7c59") // display colour in blueprint
+  positionX   Float    @default(0)          // grid position (0–100)
+  positionY   Float    @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model SiteLayout {
+  id               Int      @id @default(autoincrement())
+  // Property boundary rectangle (origin at 0,0 on the blueprint grid)
+  propertyWidthFt  Float    @default(60)
+  propertyLengthFt Float    @default(100)
+  // House footprint rectangle (positioned within the property)
+  houseWidthFt     Float?
+  houseLengthFt    Float?
+  housePositionX   Float    @default(0)
+  housePositionY   Float    @default(0)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+model AICache {
+  id        Int      @id @default(autoincrement())
+  cacheKey  String   @unique
+  feature   String
+  response  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
